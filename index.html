@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Amitesh Kumar Singh - Software Designer and Full Stack Engineer portfolio featuring experience, projects, and technical expertise."
+    />
+    <meta
+      name="keywords"
+      content="Amitesh Kumar Singh, Software Designer, Full Stack Engineer, Portfolio, Python, System Design, Alstom"
+    />
+    <meta name="author" content="Amitesh Kumar Singh" />
+    <meta property="og:title" content="Amitesh Kumar Singh | Software Designer & Full Stack Engineer" />
+    <meta
+      property="og:description"
+      content="Modern portfolio showcasing engineering experience, featured projects, tech stack, and GitHub analytics."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://media.licdn.com/dms/image/v2/D4D03AQEnTKmOVB869Q/profile-displayphoto-scale_200_200/B4DZxByc7NGQAc-/0/1770630272826?e=2147483647&v=beta&t=jFkuVWTrhhxqh2r0bFKYBA_haDq3DTF_XJtAYmtWsyA" />
+    <title>Amitesh Kumar Singh | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+    </div>
+
+    <header class="site-header glass">
+      <a href="#home" class="brand">Amitesh Singh</a>
+      <nav aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#timeline">Experience</a>
+        <a href="#tech">Tech Stack</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+        ☀️
+      </button>
+    </header>
+
+    <main id="home">
+      <section class="hero section reveal">
+        <div class="hero-copy">
+          <p class="eyebrow">Software Designer · Full Stack Engineer</p>
+          <h1>
+            Building resilient software systems with product thinking and engineering precision.
+          </h1>
+          <p id="hero-summary" class="lead"></p>
+          <div class="cta-row">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn secondary" href="https://www.linkedin.com/in/amitesh-singh-xeoncesta/" target="_blank" rel="noopener noreferrer">Download Resume</a>
+            <a class="btn ghost" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <aside class="profile-card glass">
+          <img
+            src="https://media.licdn.com/dms/image/v2/D4D03AQEnTKmOVB869Q/profile-displayphoto-scale_200_200/B4DZxByc7NGQAc-/0/1770630272826?e=2147483647&v=beta&t=jFkuVWTrhhxqh2r0bFKYBA_haDq3DTF_XJtAYmtWsyA"
+            onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/170313640?v=4';"
+            alt="Amitesh Kumar Singh profile photo"
+            loading="lazy"
+            width="220"
+            height="220"
+          />
+          <h2>Amitesh Kumar Singh</h2>
+          <p>Alstom · Stockholm, Sweden</p>
+          <p><a href="https://github.com/kami-space" target="_blank" rel="noopener noreferrer">@kami-space</a></p>
+        </aside>
+      </section>
+
+      <section id="about" class="section reveal">
+        <h2>About Me</h2>
+        <p id="about-summary"></p>
+        <div id="stats-grid" class="stats-grid"></div>
+      </section>
+
+      <section id="timeline" class="section reveal">
+        <h2>Experience Timeline</h2>
+        <div id="timeline-list" class="timeline-list"></div>
+      </section>
+
+      <section id="tech" class="section reveal">
+        <h2>Tech Stack</h2>
+        <p class="muted">
+          Skills inferred from public GitHub repositories, project dependencies, and LinkedIn profile metadata.
+        </p>
+        <div id="tech-groups" class="tech-groups"></div>
+      </section>
+
+      <section id="projects" class="section reveal">
+        <h2>Featured Projects</h2>
+        <div class="project-controls">
+          <input id="project-search" type="search" placeholder="Search across projects..." aria-label="Search projects" />
+          <div id="project-filters" class="filter-row"></div>
+        </div>
+        <div id="project-grid" class="project-grid"></div>
+      </section>
+
+      <section id="achievements" class="section reveal">
+        <h2>Achievements & Highlights</h2>
+        <div id="achievement-grid" class="achievement-grid"></div>
+      </section>
+
+      <section id="services" class="section reveal">
+        <h2>Professional Services</h2>
+        <div id="services-grid" class="services-grid"></div>
+      </section>
+
+      <section id="testimonials" class="section reveal">
+        <h2>Testimonials</h2>
+        <div class="glass card notice">
+          <p>
+            <strong>Manual input required:</strong> No public testimonial data was available from the provided profiles.
+            This section is production-ready and can be populated with quotes from colleagues, stakeholders, and clients.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact" class="section reveal">
+        <h2>Contact</h2>
+        <div class="contact-grid">
+          <article class="glass card">
+            <h3>Direct Links</h3>
+            <ul class="contact-list">
+              <li>
+                <span>Email</span>
+                <div>
+                  <a href="mailto:singhamitesh04@gmail.com">singhamitesh04@gmail.com</a>
+                  <button class="copy-btn" data-copy="singhamitesh04@gmail.com">Copy</button>
+                </div>
+              </li>
+              <li>
+                <span>LinkedIn</span>
+                <div>
+                  <a href="https://www.linkedin.com/in/amitesh-singh-xeoncesta/" target="_blank" rel="noopener noreferrer">Profile</a>
+                  <button class="copy-btn" data-copy="https://www.linkedin.com/in/amitesh-singh-xeoncesta/">Copy</button>
+                </div>
+              </li>
+              <li>
+                <span>GitHub</span>
+                <div>
+                  <a href="https://github.com/kami-space" target="_blank" rel="noopener noreferrer">kami-space</a>
+                  <button class="copy-btn" data-copy="https://github.com/kami-space">Copy</button>
+                </div>
+              </li>
+            </ul>
+          </article>
+          <article class="glass card">
+            <h3>Send a Message</h3>
+            <form id="contact-form">
+              <label>
+                Name
+                <input id="name" name="name" type="text" autocomplete="name" required />
+              </label>
+              <label>
+                Email
+                <input id="email" name="email" type="email" autocomplete="email" required />
+              </label>
+              <label>
+                Message
+                <textarea id="message" name="message" rows="4" required></textarea>
+              </label>
+              <button class="btn primary" type="submit">Send via Email</button>
+            </form>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="section footer">
+      <p>© <span id="year"></span> Amitesh Kumar Singh · Built for recruiter-first clarity and impact.</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
