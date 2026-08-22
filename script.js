@@ -51,8 +51,28 @@ const profileData = {
     "Chief of the Air Staffs Running Trophy",
     "Red Belt in Tae-kwon-Do",
   ],
-  languagesSpoken: ["English", "Japanese", "Hindi", "Urdu"],
+  languagesSpoken: ["English", "Hindi", "Japanese", "Swedish", "Urdu"],
   repositories: [
+    {
+      name: "PersonalWebsite",
+      description: "Personal recruiter-focused portfolio website.",
+      problem: "Create a modern and premium personal brand site to present experience, projects, and skills clearly.",
+      features: [
+        "Responsive one-page layout",
+        "Animated interactions and smooth section reveals",
+        "Interactive project search and filtering",
+        "Professional contact section with copy and email actions",
+      ],
+      architecture: "Vanilla HTML, CSS, and JavaScript with component-style dynamic section rendering.",
+      technologies: ["JavaScript", "HTML", "CSS"],
+      language: "JavaScript",
+      stars: 0,
+      forks: 0,
+      updated: "2026-08-22",
+      url: "https://github.com/kami-space/PersonalWebsite",
+      demo: "",
+      category: "Web Development",
+    },
     {
       name: "Trading-Insights",
       description: "Professional desktop app for NSE option-chain analysis.",
@@ -110,14 +130,16 @@ const profileData = {
     },
   ],
   techStack: {
-    Frontend: ["PyQt6", "PyQt6-Charts", "JavaScript", "HTML", "CSS"],
-    Backend: ["Python", "Requests", "Data Processing Pipelines"],
+    Programming: ["C++", "Python", "JavaScript"],
+    Frontend: ["PyQt6", "PyQt6-Charts", "HTML", "CSS"],
+    Backend: ["Requirements Engineering", "Software Design & Development", "Data Processing Pipelines"],
     Databases: ["SQLite"],
-    "AI/ML": ["Gen-AI (learning focus)", "Heuristic Scoring Models"],
-    DevOps: ["GitHub", "Version Control", "Local Automation Scripts"],
-    Architecture: ["System Design", "Desktop Analytics Architecture", "Rule-based Engines"],
-    Testing: ["Manual Validation", "Scenario-based Functional Testing"],
-    Tools: ["GitHub Copilot", "GitHub Codespaces", "AVR Studio", "Proteus"],
+    DevOps: ["CI/CD Support", "DevOps Practices", "Version Control (GitHub)"],
+    Testing: ["Unit Testing", "Sub-system Testing", "System Testing", "Verification & Validation"],
+    Leadership: ["Scrum Master", "Project Planning", "Mentoring"],
+    "Railway & Safety Standards": ["ERTMS/ETCS", "UNISIG", "CENELEC EN 50128", "SIL-4", "SS026"],
+    Tools: ["GitHub Copilot", "GitHub Codespaces", "AVR Studio", "Proteus", "Documentation Workflows"],
+    "AI/ML Interests": ["Gen-AI (learning focus)", "Embedded AI/IoT Collaboration"],
   },
 };
 
@@ -125,7 +147,7 @@ const stats = [
   { label: "Industry Experience", value: `${new Date().getFullYear() - 2018}+ yrs` },
   { label: "Public Projects Delivered", value: `${profileData.repositories.length}` },
   { label: "Technologies Used", value: `${new Set(Object.values(profileData.techStack).flat()).size}+` },
-  { label: "GitHub Repositories", value: "3" },
+  { label: "GitHub Repositories", value: `${profileData.repositories.length}` },
 ];
 
 const services = [
@@ -195,7 +217,7 @@ function buildTimeline() {
       ul.append(li);
     });
     const chips = el("div", "chip-list");
-    item.tech.forEach((t) => chips.append(el("span", "chip", t)));
+    item.tech.forEach((t) => chips.append(el("span", "chip chip-pop", t)));
     card.append(title, meta, ul, impact, chips);
     list.append(card);
   });
@@ -207,7 +229,7 @@ function buildTechStack() {
     const card = el("article", "tech-card glass");
     const h3 = el("h3", "", category);
     const chips = el("div", "chip-list");
-    items.forEach((tech) => chips.append(el("span", "chip", `${tech} · Intermediate/Advanced`)));
+    items.forEach((tech) => chips.append(el("span", "chip chip-pop", `${tech} · Intermediate/Advanced`)));
     card.append(h3, chips);
     wrapper.append(card);
   });
@@ -254,7 +276,7 @@ function renderProjects() {
     const meta = el("p", "project-meta");
     meta.innerHTML = `<span>⭐ ${repo.stars}</span><span>🍴 ${repo.forks}</span><span>🧠 ${repo.language}</span><span>📅 ${repo.updated}</span>`;
     const chips = el("div", "chip-list");
-    repo.technologies.forEach((tech) => chips.append(el("span", "chip", tech)));
+    repo.technologies.forEach((tech) => chips.append(el("span", "chip chip-pop", tech)));
     const link = el("a", "btn secondary", "View Repository");
     link.href = repo.url;
     link.target = "_blank";
@@ -340,12 +362,36 @@ function setupReveal() {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible", "glow-in");
+          setTimeout(() => entry.target.classList.remove("glow-in"), 900);
+        }
       });
     },
     { threshold: 0.15 }
   );
   document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
+}
+
+function setupChipReveal() {
+  const chips = document.querySelectorAll(".chip-pop");
+  if (!chips.length) return;
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const chip = entry.target;
+        const index = Number(chip.getAttribute("data-chip-index") || 0);
+        setTimeout(() => chip.classList.add("visible"), index * 45);
+        obs.unobserve(chip);
+      });
+    },
+    { threshold: 0.3 }
+  );
+  chips.forEach((chip, index) => {
+    chip.setAttribute("data-chip-index", String(index % 12));
+    observer.observe(chip);
+  });
 }
 
 function setupCardTilt() {
@@ -417,6 +463,36 @@ function setupParallaxBlobs() {
   });
 }
 
+function setupScrollProgress() {
+  const bar = document.getElementById("scroll-progress-bar");
+  if (!bar) return;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? (window.scrollY / max) * 100 : 0;
+    bar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+  };
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+}
+
+function setupHeroTypewriter() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const target = document.getElementById("hero-summary");
+  if (!target) return;
+  const full = target.textContent || "";
+  target.textContent = "";
+  let index = 0;
+  const step = () => {
+    index += 1;
+    target.textContent = full.slice(0, index);
+    if (index < full.length) {
+      setTimeout(step, 13);
+    }
+  };
+  setTimeout(step, 220);
+}
+
 function init() {
   buildHero();
   buildAbout();
@@ -429,9 +505,12 @@ function init() {
   setupContactActions();
   setupTheme();
   setupReveal();
+  setupChipReveal();
   setupCardTilt();
   setupStatCounters();
   setupParallaxBlobs();
+  setupScrollProgress();
+  setupHeroTypewriter();
   document.getElementById("project-search").addEventListener("input", (event) => {
     searchValue = event.target.value || "";
     renderProjects();

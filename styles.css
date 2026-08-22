@@ -38,6 +38,25 @@ body {
   min-height: 100vh;
 }
 
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+#scroll-progress-bar {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  box-shadow: 0 0 14px rgba(99, 102, 241, 0.65);
+  transition: width 0.12s linear;
+}
+
 a {
   color: inherit;
 }
@@ -133,11 +152,31 @@ a {
   color: var(--muted);
   font-weight: 600;
   font-size: 0.95rem;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.site-header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.3rem;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
 }
 
 .site-header nav a:hover,
 .site-header nav a:focus-visible {
   color: var(--text);
+}
+
+.site-header nav a:hover::after,
+.site-header nav a:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .brand {
@@ -195,17 +234,37 @@ a {
 }
 
 .btn {
+  position: relative;
+  overflow: hidden;
   border-radius: 12px;
   padding: 0.7rem 1rem;
   text-decoration: none;
   font-weight: 700;
   border: 1px solid transparent;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 120%;
+  height: 100%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transition: left 0.45s ease;
 }
 
 .btn:hover,
 .btn:focus-visible {
   transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(99, 102, 241, 0.22);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  left: 120%;
 }
 
 .btn.primary {
@@ -333,6 +392,23 @@ h2::after {
   border-radius: 999px;
   padding: 0.2rem 0.6rem;
   font-size: 0.83rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px) scale(1.03);
+  background: rgba(99, 102, 241, 0.28);
+}
+
+.chip-pop {
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.chip-pop.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .tech-card,
@@ -394,6 +470,18 @@ textarea {
   font-size: 0.9rem;
 }
 
+.project-card .chip-list {
+  margin-bottom: 0.75rem;
+}
+
+.project-card .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.35rem;
+  min-width: 170px;
+}
+
 .card img {
   width: 100%;
   border-radius: 10px;
@@ -451,6 +539,10 @@ textarea {
   transform: translateY(0);
 }
 
+.section.glow-in {
+  animation: sectionGlow 0.8s ease;
+}
+
 @keyframes shimmerText {
   0%,
   100% {
@@ -465,6 +557,18 @@ textarea {
   0%,
   100% {
     transform: translateY(0);
+  }
+
+  @keyframes sectionGlow {
+    0% {
+      box-shadow: 0 0 0 rgba(99, 102, 241, 0);
+    }
+    50% {
+      box-shadow: 0 0 28px rgba(99, 102, 241, 0.14);
+    }
+    100% {
+      box-shadow: 0 0 0 rgba(99, 102, 241, 0);
+    }
   }
   50% {
     transform: translateY(-8px);
